@@ -117,4 +117,9 @@ pytest tests/
 
 ## ライセンス
 
-IKL — 詳細は `LICENSE` を参照。
+[MIT License](LICENSE) — Copyright (c) 2026- nananek
+
+この MCP サーバーは MIT License で配布されており、本サーバー (`iikanji-kakeibo`)
+向け以外の用途や、独自のフォーク・改変・再配布も自由です。サーバー本体は
+Sustainable Use License v1.0 で配布されていますが、本クライアント側には
+その制限は伝染しません。
