@@ -9,11 +9,33 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from typing import Any
 
 from mcp.server.fastmcp import FastMCP
 
 from .client import KakeiboReadClient
+
+
+DEPRECATION_NOTICE = (
+    "⚠️  iikanji-mcp は v5.0 で廃止されます (deprecated)\n"
+    "    いいかんじ家計簿は v5.0 で End-to-End 暗号化 (E2EE) に移行します。\n"
+    "    サーバーは平文データを保持しなくなるため、本 MCP サーバーが利用する\n"
+    "    read-only API は暗号化されたデータしか返さず、財務分析ができなくなります。\n"
+    "    MCP は LLM に平文データを渡す仕組みであり、E2EE とは本質的に両立しません。\n"
+    "    → v5.0 以降で Claude にデータを渡したい場合は、client-py でローカルに\n"
+    "      エクスポートしてから手動でファイルをアップロードしてください。\n"
+    "    詳細: https://github.com/nananek/iikanji-kakeibo-client-mcp"
+)
+
+
+def emit_deprecation_warning() -> None:
+    """起動時に廃止予定の警告を stderr に出力する。
+
+    MCP の stdio トランスポートでは stdout が JSON-RPC 専用のため、
+    人間向けメッセージは必ず stderr に出す (stdout に書くとプロトコルが壊れる)。
+    """
+    print(DEPRECATION_NOTICE, file=sys.stderr, flush=True)
 
 
 def _get_client() -> KakeiboReadClient:
