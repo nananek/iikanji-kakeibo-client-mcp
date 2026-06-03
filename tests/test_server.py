@@ -6,7 +6,12 @@ import os
 
 import pytest
 
-from iikanji_mcp.server import _get_client, build_server
+from iikanji_mcp.server import (
+    DEPRECATION_NOTICE,
+    _get_client,
+    build_server,
+    emit_deprecation_warning,
+)
 
 
 class TestGetClient:
@@ -151,6 +156,21 @@ class TestToolsCallApi:
         assert '"tax_summary"' in text
 
 
+class TestDeprecationWarning:
+    """v5.0 廃止予告の警告 (§15.2)"""
+
+    def test_notice_mentions_deprecation_and_e2ee(self):
+        assert "v5.0" in DEPRECATION_NOTICE
+        assert "E2EE" in DEPRECATION_NOTICE
+
+    def test_emit_writes_to_stderr_not_stdout(self, capsys):
+        emit_deprecation_warning()
+        captured = capsys.readouterr()
+        # stdout は MCP の JSON-RPC 専用なので汚してはいけない
+        assert captured.out == ""
+        assert DEPRECATION_NOTICE in captured.err
+
+
 class TestMain:
     """python -m iikanji_mcp エントリポイント"""
 
@@ -166,6 +186,18 @@ class TestMain:
         monkeypatch.setattr(main_mod, "build_server", lambda: FakeMCP())
         main_mod.main()
         assert called["run"] is True
+
+    def test_main_emits_deprecation_warning(self, monkeypatch, capsys):
+        from iikanji_mcp import __main__ as main_mod
+
+        class FakeMCP:
+            def run(self):
+                pass
+
+        monkeypatch.setattr(main_mod, "build_server", lambda: FakeMCP())
+        main_mod.main()
+        captured = capsys.readouterr()
+        assert "deprecated" in captured.err.lower()
 
 
 def _extract_text(result) -> str:

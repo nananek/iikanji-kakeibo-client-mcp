@@ -1,7 +1,7 @@
 [project]
 name = "iikanji-mcp"
-version = "0.1.0"
-description = "いいかんじ家計簿 MCP サーバー — 財務分析を Claude にさせるための read-only ブリッジ"
+version = "0.2.0"
+description = "いいかんじ家計簿 MCP サーバー (v5.0 で廃止予定) — 財務分析を Claude にさせるための read-only ブリッジ"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
